@@ -1,0 +1,4 @@
+# 多节点模板：1 server + N agent（需在 nodes 下补全节点清单）
+cluster:
+  mode: multi
+  execute: oneshot

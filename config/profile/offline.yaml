@@ -1,0 +1,7 @@
+# 离线内网模板
+cluster:
+  mode: single
+  execute: segment
+offline:
+  enabled: true
+  dir: ./offline

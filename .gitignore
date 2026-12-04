@@ -1,0 +1,26 @@
+# 离线安装包（957MB，超出 GitHub 限制）
+# 需要时用 scripts/ 下的工具重新生成：
+#   ./scripts/build-offline.sh
+#   python3 scripts/pull-k8s-binaries.py
+#   python3 scripts/pull-k8s-images.py
+/offline/*
+!/offline/README.md
+*.tar
+*.tar.gz
+*.tar.zst
+*.deb
+
+# 运行时产物
+/logs/
+/reports/
+/state.json
+
+# 测试临时文件
+/tests/*.local.sh
+/.lab/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.swp
+*~

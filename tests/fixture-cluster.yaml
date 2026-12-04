@@ -1,0 +1,57 @@
+
+cluster:
+  name: prod-mes
+  version: v1.30.5
+  mode: multi
+  execute: oneshot          # oneshot | segment
+  api_port: 6443
+  data_dir: /var/lib/k8s
+
+network:
+  pod_cidr: 10.244.0.0/16
+  service_cidr: 10.96.0.0/12
+  mtu: 1450
+  registry_mirror:
+    - https://mirror.example.com
+    - https://mirror2.example.com
+  insecure_registry: []
+  http_proxy: ""
+  no_proxy: "10.0.0.0/8,127.0.0.1"
+
+nodes:
+  - ip: 10.12.8.151
+    role: server
+    ssh_port: 22
+    ssh_user: root
+    labels: { zone: a }
+  - ip: 10.12.8.152
+    role: agent
+    ssh_port: 22
+    ssh_user: root
+    labels: { zone: a }
+  - ip: 10.12.8.153
+    role: agent
+    ssh_port: 22
+    ssh_user: root
+    labels: { zone: b }
+
+components:
+  disable: [ingress, loadbalancer]
+  storage_class: local
+  metrics: true
+  dashboard: true
+  logs: true
+  audit_log_days: 30
+
+offline:
+  enabled: false
+  dir: ./offline
+
+app:
+  manifest: ./manifests/mes-api
+  namespace: mes
+  strategy: rolling
+  max_surge: 1
+  max_unavailable: 0
+  wait_timeout: 300
+  auto_rollback: true

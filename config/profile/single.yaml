@@ -1,0 +1,9 @@
+# 单节点模板：开发测试，5 分钟起一套
+cluster:
+  mode: single
+  execute: oneshot
+components:
+  metrics: false
+  dashboard: false
+offline:
+  enabled: true

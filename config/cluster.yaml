@@ -1,0 +1,52 @@
+# 集群配置示例
+# 命令行参数优先级高于本文件
+
+cluster:
+  name: k8s-cluster
+  version: v1.37.3+k3s1
+  engine: k3s              # k3s | kubeadm（kubeadm 尚未实现）
+  mode: single             # single | multi
+  execute: oneshot         # oneshot | segment
+  api_port: 6443
+  data_dir: /var/lib/k8s
+
+network:
+  pod_cidr: 10.42.0.0/16
+  service_cidr: 10.43.0.0/16
+  cluster_dns: 10.43.0.10
+  cni: flannel             # flannel | calico | canal
+  # mtu: 1450              # 跨 VPN/隧道时下调
+  # registry_mirror: []
+  # insecure_registry: []
+  # http_proxy: ""
+  # no_proxy: "10.0.0.0/8,127.0.0.1"
+
+components:
+  storage_class: local
+  metrics: false
+  dashboard: false
+  logs: false
+  audit_log_days: 30
+
+offline:
+  enabled: true
+  dir: ./offline
+
+# 多节点模式填写：
+# nodes:
+#   - ip: 10.12.8.151
+#     role: server
+#     ssh_port: 22
+#     ssh_user: root
+#   - ip: 10.12.8.152
+#     role: agent
+#     ssh_port: 22
+#     ssh_user: root
+
+app:
+  namespace: default
+  strategy: rolling
+  max_surge: 1
+  max_unavailable: 0
+  wait_timeout: 300
+  auto_rollback: true
